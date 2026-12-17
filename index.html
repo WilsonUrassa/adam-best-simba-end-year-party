@@ -130,7 +130,7 @@ footer{text-align:center;color:var(--muted);font-size:13px}
 const E = {
   year: "Special Invitation",
   title: "2026 End-of-Year Celebration & 2027 Welcome Party",
-  intro: "You are cordially invited to holly mass to give thanks to God for the end of the year 2026 to be held on 31 December 2026 at 4Pm at the home of Mr.Adam Best Simba , Marangu and also to involve all Villagers of Marangu Sembeti and after the mass there will be a feast of barbecued meat and variety of Drinks in preparation for welcoming the new year's Eve 2027",
+  intro: "You are cordially invited to holly mass to give thanks to God for the end of the year 2026 to be held on 31 December 2026 at 4Pm at the home of Mr.Adam Best Simba , Marangu and also to involve all Villagers of Marangu Sembeti and after the mass there will be delicious food with a feast of barbecued meat and variety of Drinks in preparation for welcoming the new year's Eve 2027",
   tagline: "Evening of Gratitude, Celebration & New Beginnings",
   host: "Mr. Adam Best Simba",
   name: "Mr. Adam Best Simba",
@@ -155,6 +155,8 @@ function invitee(){
 invitee();addEventListener('hashchange',invitee);
 // ========================================
 document.querySelectorAll('[data-k]').forEach(e => e.textContent = E[e.dataset.k]);
+// Show "2027" in the intro paragraph in the same large gold style as "Special Invitation"
+{const ip=document.querySelector('[data-k=intro]');ip.textContent='';E.intro.split('2027').forEach((t,i,a)=>{ip.append(t);if(i<a.length-1){const y=document.createElement('span');y.className='year';y.style.display='block';y.style.fontSize='clamp(72px,24vw,140px)';y.style.margin='6px 0';y.textContent='2027';ip.append(y)}})}
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 function tick(){let t=Math.max(0,(new Date(E.start)-Date.now())/1000|0);
   $('d').textContent=t/86400|0;$('h').textContent=t/3600%24|0;$('m').textContent=t/60%60|0;$('s').textContent=t%60}
