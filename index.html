@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:13px}
 <main>
   <header>
     <div class="year" data-k="year"></div>
-    <div class="guest" id="guest">The Honourable :</div>
+    <div class="guest" id="guest">Honourable :</div>
     <p class="msg" data-k="intro"></p>
     <a class="btn" id="go" href="#rsvp">RSVP now</a>
   </header>
@@ -130,7 +130,7 @@ footer{text-align:center;color:var(--muted);font-size:13px}
 const E = {
   year: "Special Invitation",
   title: "2026 End-of-Year Celebration & 2027 Welcome Party",
-  intro: "You are cordially invited to holly mass to give thanks to God for the end of the year 2026 to be held on 31 December 2026 at 4Pm at the home of Mr.Adam Best Simba , Marangu and also to involve all Villagers of Marangu Sembeti and after the mass there will be delicious food with a feast of barbecued meat and variety of Drinks in preparation for welcoming the new year's Eve 2027",
+  intro: "You are cordially invited to holy mass to express our gratitude to God for his blessings and guidance throughout the year 2026 to be held on 31 December 2026 at 4Pm at the residence of Mr.Adam Best Simba , Marangu and also to involve all members of the Marangu Sembeti Community and after the mass there will be a delighful feast featuring a variety of BBQ and refreshments in preparation for welcoming the new year's Eve 2027",
   tagline: "Evening of Gratitude, Celebration & New Beginnings",
   host: "Mr. Adam Best Simba",
   name: "Mr. Adam Best Simba",
@@ -139,7 +139,7 @@ const E = {
   venue: "Adam Best Simba's Home, Marangu, Kilimanjaro",
   menu: "Food, BBQ (Nyama Choma) & Refreshments",
   with: "Family & Friends",
-  footer: "YOUR ARE MOST WELCOME",
+  footer: "YOU ARE MOST WELCOME",
   start: "2026-12-31T16:00:00+03:00",
   whatsapp: "255655338008" // e.g. "255712345678" (country code, no +). Empty = guest picks the chat.
 };
@@ -149,7 +149,7 @@ function invitee(){
   if(!/^[a-z0-9-]+$/i.test(h)||h==='rsvp')return;
   const w=h.split('-').filter(Boolean); if(!w.length)return;
   const n=w.join(' ');
-  document.getElementById('guest').textContent='The Honourable : '+n;
+  document.getElementById('guest').textContent='Honourable : '+n;
   document.getElementById('name').value=n;
 }
 invitee();addEventListener('hashchange',invitee);
