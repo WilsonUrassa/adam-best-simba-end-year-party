@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guest links</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px}
+h1{font-size:22px}
+.row{display:grid;gap:6px;padding:12px 0;border-top:1px solid #8884}
+.row b{font-size:17px}
+.row code{word-break:break-all;font-size:13px;opacity:.8}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid #8886;cursor:pointer;justify-self:start}
+</style></head><body>
+<h1>Guest links</h1>
+<p>Tap Copy and send each guest their own link. Names come from <code>guests.txt</code>.</p>
+<div id="out">Loading…</div>
+<script>
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+fetch('guests.txt',{cache:'no-cache'}).then(r=>r.text()).then(t=>{
+  const out=document.getElementById('out');out.textContent='';
+  const names=t.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
+  if(!names.length){out.textContent='No names found in guests.txt';return}
+  for(const n of names){
+    const url=location.origin+'/?name='+slug(n);
+    const d=document.createElement('div');d.className='row';
+    const b=document.createElement('b');b.textContent='Hon. '+n;
+    const c=document.createElement('code');c.textContent=url;
+    const btn=document.createElement('button');btn.textContent='Copy link';
+    btn.onclick=async()=>{try{await navigator.clipboard.writeText(url);btn.textContent='Copied'}catch{btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy link',2000)};
+    d.append(b,c,btn);out.append(d);
+  }
+}).catch(()=>{document.getElementById('out').textContent='Could not load guests.txt'});
+</script></body></html>
