@@ -143,20 +143,15 @@ const E = {
   start: "2026-12-31T16:00:00+03:00",
   whatsapp: "255655338008" // e.g. "255712345678" (country code, no +). Empty = guest picks the chat.
 };
-// GUEST LIST: names live in guests.txt (one name per line). Link format: your-site.vercel.app/?name=Khalid-Shekoloa
-// Only names that are in guests.txt can appear on the card. Any other name shows "Honourable Guest".
-const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-async function invitee(){
-  const q=slug(new URLSearchParams(location.search).get('name')||'');
-  if(!q)return;
-  try{
-    const r=await fetch('guests.txt',{cache:'no-cache'});if(!r.ok)return;
-    const list=(await r.text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
-    const n=list.find(x=>slug(x)===q);
-    if(!n)return;
-    document.getElementById('guest').textContent='Hon. '+n;
-    document.getElementById('name').value=n;
-  }catch(e){}
+// OPEN LINKS: anyone can add ?name=Khalid-Shekoloa to the link and that name appears on the card as "Hon. Khalid Shekoloa".
+// Use - or _ between words. No guest list is needed.
+function invitee(){
+  const raw=new URLSearchParams(location.search).get('name')||'';
+  const n=raw.replace(/[-_+]+/g,' ').replace(/[^\p{L}\p{N}\s.'\u2019]/gu,'').replace(/\s+/g,' ').trim().slice(0,60)
+    .replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+  if(!n)return;
+  document.getElementById('guest').textContent='Hon. '+n;
+  document.getElementById('name').value=n;
 }
 invitee();
 // ========================================
