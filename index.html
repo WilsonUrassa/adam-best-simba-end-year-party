@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:13px}
 <main>
   <header>
     <div class="year" data-k="year"></div>
-    <div class="guest" id="guest">Honourable :</div>
+    <div class="guest" id="guest">Honourable Guest</div>
     <p class="msg" data-k="intro"></p>
     <a class="btn" id="go" href="#rsvp">RSVP now</a>
   </header>
@@ -143,16 +143,22 @@ const E = {
   start: "2026-12-31T16:00:00+03:00",
   whatsapp: "255655338008" // e.g. "255712345678" (country code, no +). Empty = guest picks the chat.
 };
-// Optional: add a name after # at the end of the link, e.g. #John-Mushi (shows "The Honourable : John Mushi")
-function invitee(){
-  const h=location.hash.slice(1);
-  if(!/^[a-z0-9-]+$/i.test(h)||h==='rsvp')return;
-  const w=h.split('-').filter(Boolean); if(!w.length)return;
-  const n=w.join(' ');
-  document.getElementById('guest').textContent='Honourable : '+n;
-  document.getElementById('name').value=n;
+// GUEST LIST: names live in guests.txt (one name per line). Link format: your-site.vercel.app/?name=Khalid-Shekoloa
+// Only names that are in guests.txt can appear on the card. Any other name shows "Honourable Guest".
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+async function invitee(){
+  const q=slug(new URLSearchParams(location.search).get('name')||'');
+  if(!q)return;
+  try{
+    const r=await fetch('guests.txt',{cache:'no-cache'});if(!r.ok)return;
+    const list=(await r.text()).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
+    const n=list.find(x=>slug(x)===q);
+    if(!n)return;
+    document.getElementById('guest').textContent='Hon. '+n;
+    document.getElementById('name').value=n;
+  }catch(e){}
 }
-invitee();addEventListener('hashchange',invitee);
+invitee();
 // ========================================
 document.querySelectorAll('[data-k]').forEach(e => e.textContent = E[e.dataset.k]);
 // Show "2027" in the intro paragraph in the same large gold style as "Special Invitation"
