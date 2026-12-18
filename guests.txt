@@ -1,8 +1,0 @@
-# GUEST LIST - type one name per line. Lines starting with # are ignored.
-# Do not type "Hon." - it is added automatically.
-Khalid Shekoloa
-Nurdin Babu
-Saimon Maigwa
-Patrick Boisafi
-Julius Peter
-Chief Mrindoko
